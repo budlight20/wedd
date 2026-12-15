@@ -21,6 +21,7 @@
             --ink-muted: #768492;
             --pearl-tint: #eef3f7;
             --seal-blue: #8fa6ba;
+            --ease-velvet: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -77,6 +78,72 @@
         }
 
         /* =========================================================
+           СИСТЕМА ПЛАВНЫХ ПЕРЕХОДОВ ПРИ ПРОКРУТКЕ
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.85s var(--ease-velvet), transform 0.9s var(--ease-velvet);
+            will-change: opacity, transform;
+        }
+
+        .reveal--soft {
+            transform: translateY(14px) scale(0.985);
+        }
+
+        .reveal--photo {
+            opacity: 0;
+            transform: translateY(18px) scale(0.95);
+            transition: opacity 0.95s var(--ease-velvet), transform 1s var(--ease-velvet);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible,
+        .reveal--soft.is-visible,
+        .reveal--photo.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Задержки для последовательного появления элементов */
+        .delay-1 { transition-delay: 0.12s; }
+        .delay-2 { transition-delay: 0.24s; }
+        .delay-3 { transition-delay: 0.36s; }
+
+        /* Плавный вход первого экрана без ожидания скролла */
+        @keyframes heroOvalIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes heroTextIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1.6deg); }
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* =========================================================
            1. ПЕРВЫЙ ЭКРАН: АТЛАСНАЯ ДРАПИРОВКА И КРУЖЕВНОЙ ОВАЛ
            ========================================================= */
         .hero-silk {
@@ -90,13 +157,15 @@
             overflow: hidden;
         }
 
-        /* Имитация ниспадающих складок шелка */
+        /* Имитация ниспадающих складок шелка + легкий параллакс */
         .silk-folds {
             position: absolute;
-            inset: 0;
+            inset: -16px 0;
             width: 100%;
-            height: 100%;
+            height: calc(100% + 32px);
             pointer-events: none;
+            transform: translateY(var(--parallax-y, 0px));
+            transition: transform 0.25s ease-out;
         }
 
         /* Кружевной медальон в центре */
@@ -111,6 +180,7 @@
             justify-content: center;
             text-align: center;
             padding: 36px 28px;
+            animation: heroOvalIn 1.15s var(--ease-velvet) both;
         }
 
         .lace-svg-bg {
@@ -131,7 +201,12 @@
         .hero-names span {
             display: block;
             margin: -4px 0;
+            opacity: 0;
+            animation: heroTextIn 0.9s var(--ease-velvet) forwards;
         }
+
+        .hero-names span:nth-child(1) { animation-delay: 0.25s; }
+        .hero-names span:nth-child(2) { animation-delay: 0.45s; }
 
         .hero-date-small {
             font-size: 9px;
@@ -140,6 +215,8 @@
             color: var(--ink-muted);
             margin-top: 8px;
             line-height: 1.6;
+            opacity: 0;
+            animation: heroTextIn 0.9s var(--ease-velvet) 0.65s forwards;
         }
 
         /* =========================================================
@@ -201,6 +278,7 @@
             background: #ffffff;
             padding: 4px;
             box-shadow: 0 6px 16px rgba(79, 93, 107, 0.14);
+            overflow: hidden;
         }
 
         .mini-photo-card img {
@@ -209,6 +287,11 @@
             object-fit: cover;
             display: block;
             filter: saturate(85%) contrast(102%);
+            transition: transform 0.7s var(--ease-velvet);
+        }
+
+        .mini-photo-card:hover img {
+            transform: scale(1.06);
         }
 
         /* Овальная контурная кнопка */
@@ -222,7 +305,7 @@
             font-size: 8.5px;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            transition: all 0.25s ease;
+            transition: all 0.3s var(--ease-velvet);
             background: rgba(255, 255, 255, 0.25);
         }
 
@@ -230,6 +313,8 @@
             background: var(--ink-slate);
             color: #ffffff;
             border-color: var(--ink-slate);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(79, 93, 107, 0.16);
         }
 
         /* Тайминг со смещенным ритмом */
@@ -306,12 +391,15 @@
             border: none;
             cursor: pointer;
             display: inline-block;
-            transition: transform 0.25s ease;
+            transition: transform 0.35s var(--ease-velvet);
             margin-bottom: 10px;
+            animation: gentleSway 4.5s ease-in-out infinite;
+            transform-origin: 123px 35px;
         }
 
         .tag-trigger:hover {
-            transform: translateY(-2px) scale(1.02);
+            animation-play-state: paused;
+            transform: translateY(-3px) scale(1.03);
         }
 
         /* Выдвижная/встроенная аккуратная форма анкеты */
@@ -328,11 +416,11 @@
 
         .rsvp-drawer.open {
             display: block;
-            animation: fadeIn 0.35s ease;
+            animation: fadeIn 0.45s var(--ease-velvet);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-6px); }
+            from { opacity: 0; transform: translateY(-8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -358,6 +446,7 @@
             font-size: 12px;
             color: var(--ink-slate);
             outline: none;
+            transition: border-color 0.25s ease;
         }
 
         .form-input:focus {
@@ -395,6 +484,12 @@
             letter-spacing: 0.2em;
             text-transform: uppercase;
             cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .submit-tag-btn:hover {
+            background: #3d4954;
+            transform: translateY(-1px);
         }
 
         .rsvp-thanks {
@@ -404,6 +499,7 @@
             color: var(--ink-slate);
             background: rgba(255, 255, 255, 0.75);
             padding: 14px;
+            animation: fadeIn 0.45s var(--ease-velvet);
         }
 
         /* =========================================================
@@ -424,6 +520,7 @@
             background: #ffffff;
             padding: 3px;
             box-shadow: 0 6px 14px rgba(60, 72, 86, 0.12);
+            overflow: hidden;
         }
 
         .outfit-preview img {
@@ -431,6 +528,11 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.7s var(--ease-velvet);
+        }
+
+        .outfit-preview:hover img {
+            transform: scale(1.06);
         }
 
         .palette-dots {
@@ -446,6 +548,12 @@
             border-radius: 50%;
             box-shadow: 0 3px 8px rgba(60, 72, 86, 0.14);
             border: 1.5px solid rgba(255, 255, 255, 0.7);
+            transition: transform 0.35s var(--ease-velvet), box-shadow 0.35s var(--ease-velvet);
+        }
+
+        .p-dot:hover {
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 7px 14px rgba(60, 72, 86, 0.2);
         }
 
         .details-title {
@@ -504,6 +612,37 @@
             display: block;
             margin-top: 6px;
         }
+
+        .wax-seal {
+            transform-origin: 220px 96px;
+            animation: sealPulse 3.8s ease-in-out infinite;
+        }
+
+        /* Уважение системной настройки уменьшения движения */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal,
+            .reveal--soft,
+            .reveal--photo {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .lace-oval-box,
+            .hero-names span,
+            .hero-date-small,
+            .tag-trigger,
+            .wax-seal,
+            .rsvp-drawer.open,
+            .rsvp-thanks {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .silk-folds {
+                transform: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -511,9 +650,9 @@
 <main class="invite-column">
 
     <!-- 1. АТЛАСНЫЙ ЗАНАВЕС И КРУЖЕВНОЙ МЕДАЛЬОН -->
-    <header class="hero-silk">
+    <header class="hero-silk" id="heroSilk">
         <!-- SVG-имитация мягких атласных складок -->
-        <svg class="silk-folds" viewBox="0 0 440 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="silk-folds" id="silkFolds" viewBox="0 0 440 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
                 <linearGradient id="fold1" x1="0" y1="0" x2="1" y2="0.4">
                     <stop offset="0%" stop-color="#8ea6ba"/>
@@ -561,53 +700,55 @@
 
     <!-- 2. ПРИВЕТСТВИЕ И ДАТА -->
     <section class="welcome-block">
-        <h2 class="welcome-heading">Дорогие и близкие!</h2>
+        <h2 class="welcome-heading reveal">Дорогие и близкие!</h2>
 
-        <p class="micro-caps welcome-copy">
+        <p class="micro-caps welcome-copy reveal delay-1">
             В нашей жизни наступает особенный момент, и нет ничего важнее, чем провести этот день с теми, кто делает нашу жизнь светлее.
         </p>
-        <p class="micro-caps welcome-copy">
+        <p class="micro-caps welcome-copy reveal delay-2">
             Приглашаем вас на нашу свадьбу. Мы хотим просто быть рядом с вами и радоваться этому дню!
         </p>
 
-        <div class="script-date">21 января 2027 года</div>
+        <div class="script-date reveal--soft delay-3">21 января 2027 года</div>
     </section>
 
     <!-- 3. ЛОКАЦИЯ И ТАЙМИНГ -->
     <section class="location-timing-block">
-        <h2 class="section-script-title font-script">Локация</h2>
+        <h2 class="section-script-title font-script reveal">Локация</h2>
 
-        <div class="micro-caps venue-caption">
+        <div class="micro-caps venue-caption reveal delay-1">
             Ресторан<br>
             «Ла Делиция»
         </div>
 
         <!-- Маленькая атмосферная карточка-фото -->
-        <div class="mini-photo-card">
+        <div class="mini-photo-card reveal--photo delay-1">
             <!-- ЗАМЕНИТЕ НА ВАШЕ ФОТО: src="hands.jpg" -->
             <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=300&q=80" alt="Вячеслав и Софья">
         </div>
 
-        <a href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="pill-outline-btn">
-            Перейти на карту
-        </a>
+        <div class="reveal delay-2">
+            <a href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="pill-outline-btn">
+                Перейти на карту
+            </a>
+        </div>
 
         <!-- Тайминг -->
         <div class="timing-wrap">
-            <h2 class="section-script-title font-script">Тайминг</h2>
+            <h2 class="section-script-title font-script reveal">Тайминг</h2>
 
             <div class="timing-items">
-                <div class="timing-entry">
+                <div class="timing-entry reveal">
                     <div class="timing-time"><span class="pearl-dot"></span>17:00</div>
                     <div class="timing-desc">Сбор гостей</div>
                 </div>
 
-                <div class="timing-entry">
+                <div class="timing-entry reveal delay-1">
                     <div class="timing-time"><span class="pearl-dot"></span>18:00</div>
                     <div class="timing-desc">Церемония</div>
                 </div>
 
-                <div class="timing-entry">
+                <div class="timing-entry reveal delay-2">
                     <div class="timing-time"><span class="pearl-dot"></span>19:00</div>
                     <div class="timing-desc">Банкет</div>
                 </div>
@@ -617,28 +758,30 @@
 
     <!-- 4. АНКЕТА ГОСТЯ (С БИРКОЙ НА АТЛАСНОЙ ЛЕНТЕ) -->
     <section class="rsvp-tag-block" id="rsvp">
-        <h2 class="section-script-title font-script">Анкета</h2>
+        <h2 class="section-script-title font-script reveal">Анкета</h2>
 
-        <p class="micro-caps rsvp-intro">
+        <p class="micro-caps rsvp-intro reveal delay-1">
             Для того, чтобы мы могли подготовиться к мероприятию, заполните, пожалуйста, данную анкету
         </p>
 
         <!-- Кликабельная бирка «АНКЕТА» с ленточкой -->
-        <button type="button" class="tag-trigger" id="toggleRsvpBtn" aria-expanded="false" title="Нажмите, чтобы открыть анкету">
-            <svg width="210" height="82" viewBox="0 0 210 82" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Тело бирки под легким углом -->
-                <g transform="rotate(-14 85 45)">
-                    <path d="M18 24 L118 24 L134 42 L118 60 L18 60 Z" fill="#faf9f6" stroke="#b5c2ce" stroke-width="1"/>
-                    <circle cx="121" cy="42" r="4" fill="#d3dce4" stroke="#9eb0c0" stroke-width="1"/>
-                    <text x="68" y="45" text-anchor="middle" fill="#4f5d6b" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="2">АНКЕТА</text>
-                </g>
-                <!-- Голубая атласная лента -->
-                <path d="M122 33 C145 30, 165 24, 192 14 L186 24 C162 34, 142 38, 122 35 Z" fill="#9fb6c9"/>
-                <path d="M122 35 C144 40, 166 48, 184 62 L175 65 C158 52, 140 43, 121 37 Z" fill="#89a3b8"/>
-                <circle cx="123" cy="35" r="3.5" fill="#b8cad8"/>
-            </svg>
-        </button>
-        <div class="micro-caps" style="font-size: 8px; color: var(--ink-muted);">нажмите на бирку</div>
+        <div class="reveal--soft delay-2">
+            <button type="button" class="tag-trigger" id="toggleRsvpBtn" aria-expanded="false" title="Нажмите, чтобы открыть анкету">
+                <svg width="210" height="82" viewBox="0 0 210 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Тело бирки под легким углом -->
+                    <g transform="rotate(-14 85 45)">
+                        <path d="M18 24 L118 24 L134 42 L118 60 L18 60 Z" fill="#faf9f6" stroke="#b5c2ce" stroke-width="1"/>
+                        <circle cx="121" cy="42" r="4" fill="#d3dce4" stroke="#9eb0c0" stroke-width="1"/>
+                        <text x="68" y="45" text-anchor="middle" fill="#4f5d6b" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="2">АНКЕТА</text>
+                    </g>
+                    <!-- Голубая атласная лента -->
+                    <path d="M122 33 C145 30, 165 24, 192 14 L186 24 C162 34, 142 38, 122 35 Z" fill="#9fb6c9"/>
+                    <path d="M122 35 C144 40, 166 48, 184 62 L175 65 C158 52, 140 43, 121 37 Z" fill="#89a3b8"/>
+                    <circle cx="123" cy="35" r="3.5" fill="#b8cad8"/>
+                </svg>
+            </button>
+            <div class="micro-caps" style="font-size: 8px; color: var(--ink-muted);">нажмите на бирку</div>
+        </div>
 
         <!-- Раскрывающаяся форма анкеты -->
         <div class="rsvp-drawer" id="rsvpDrawer">
@@ -683,30 +826,30 @@
     <!-- 5. ДРЕСС-КОД И ДЕТАЛИ -->
     <section class="dress-details-block">
         <!-- Миниатюра-референс нарядов -->
-        <div class="outfit-preview">
+        <div class="outfit-preview reveal--photo">
             <!-- ЗАМЕНИТЕ НА ФОТО-ВДОХНОВЕНИЕ ОБРАЗОВ: src="dresscode.jpg" -->
             <img src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=240&q=80" alt="Образы дресс-кода">
         </div>
 
-        <h2 class="section-script-title font-script">Дресс код</h2>
+        <h2 class="section-script-title font-script reveal delay-1">Дресс код</h2>
 
-        <p class="micro-caps" style="max-width: 290px; margin: 0 auto;">
+        <p class="micro-caps reveal delay-1" style="max-width: 290px; margin: 0 auto;">
             Будем благодарны, если вы поддержите цветовую палитру нашей свадьбы
         </p>
 
         <!-- 3 нежных кружка палитры как на референсе -->
-        <div class="palette-dots" aria-label="Цветовая палитра свадьбы">
+        <div class="palette-dots reveal--soft delay-2" aria-label="Цветовая палитра свадьбы">
             <div class="p-dot" style="background-color: #f3ece4;" title="Молочный"></div>
             <div class="p-dot" style="background-color: #e6d8d5;" title="Пудровый"></div>
             <div class="p-dot" style="background-color: #798c9e;" title="Пыльно-голубой"></div>
         </div>
 
-        <h3 class="details-title">Детали</h3>
-        <p class="micro-caps details-copy">
+        <h3 class="details-title reveal">Детали</h3>
+        <p class="micro-caps details-copy reveal delay-1">
             Самый важный подарок — ваше присутствие. А если вы захотите нас порадовать, конверт станет самым удобным вариантом.
         </p>
 
-        <div class="scattered-pearls" aria-hidden="true">
+        <div class="scattered-pearls reveal--soft delay-2" aria-hidden="true">
             <span class="pearl-dot"></span>
             <span class="pearl-dot" style="transform: translateY(10px);"></span>
         </div>
@@ -714,27 +857,26 @@
 
     <!-- 6. КОНВЕРТ С СУРГУЧНОЙ ПЕЧАТЬЮ В & С -->
     <footer class="envelope-footer">
-        <div class="with-love">С любовью,</div>
-        <div class="footer-sign-names font-script">
+        <div class="with-love reveal">С любовью,</div>
+        <div class="footer-sign-names font-script reveal delay-1">
             Вячеслав
             <span class="second-name">Софья</span>
         </div>
 
         <!-- Векторный конверт с голубой сургучной печатью -->
-        <svg class="envelope-art" viewBox="0 0 440 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="envelope-art reveal--soft delay-2" viewBox="0 0 440 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <!-- Линии клапанов конверта -->
             <path d="M0 10 L220 96 L440 10" stroke="#c8c5be" stroke-width="1.3" fill="#efeee9"/>
             <path d="M0 165 L175 78" stroke="#d5d2cb" stroke-width="1.2"/>
             <path d="M440 165 L265 78" stroke="#d5d2cb" stroke-width="1.2"/>
 
             <!-- Сургучная печать -->
-            <g transform="translate(220, 96)">
-                <!-- Неровный органический край сургуча -->
-                <path d="M-34 -8 C-38 -24, -22 -38, -4 -36 C12 -40, 32 -30, 35 -12 C40 4, 30 28, 12 34 C-6 40, -28 32, -34 14 C-38 4, -32 -2, -34 -8 Z" 
+            <g class="wax-seal">
+                <path d="M186 88 C182 72, 198 58, 216 60 C232 56, 252 66, 255 84 C260 100, 250 124, 232 130 C214 136, 192 128, 186 110 C182 100, 188 94, 186 88 Z" 
                       fill="#95adc2" stroke="#7c96ad" stroke-width="1.5"/>
-                <circle cx="0" cy="0" r="26" fill="none" stroke="#bfd0df" stroke-width="1.5"/>
-                <circle cx="0" cy="0" r="23" fill="none" stroke="#758fa6" stroke-width="0.8"/>
-                <text x="0" y="7" text-anchor="middle" fill="#eef4f9" font-family="'Great Vibes', cursive" font-size="22">В&amp;С</text>
+                <circle cx="220" cy="96" r="26" fill="none" stroke="#bfd0df" stroke-width="1.5"/>
+                <circle cx="220" cy="96" r="23" fill="none" stroke="#758fa6" stroke-width="0.8"/>
+                <text x="220" y="103" text-anchor="middle" fill="#eef4f9" font-family="'Great Vibes', cursive" font-size="22">В&amp;С</text>
             </g>
         </svg>
     </footer>
@@ -742,7 +884,50 @@
 </main>
 
 <script>
-    // Открытие / закрытие анкеты по клику на бирку
+    // 1. Плавное появление текстов, карточек и фото при прокрутке
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealElements = document.querySelectorAll('.reveal, .reveal--soft, .reveal--photo');
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealElements.forEach(el => el.classList.add('is-visible'));
+    } else {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.14,
+            rootMargin: '0px 0px -36px 0px'
+        });
+
+        revealElements.forEach(el => observer.observe(el));
+    }
+
+    // 2. Легкий параллакс атласных складок первого экрана
+    const heroSilk = document.getElementById('heroSilk');
+    const silkFolds = document.getElementById('silkFolds');
+
+    if (!prefersReducedMotion && heroSilk && silkFolds) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const rect = heroSilk.getBoundingClientRect();
+                    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                        const offset = Math.max(-18, Math.min(18, -rect.top * 0.14));
+                        silkFolds.style.setProperty('--parallax-y', `${offset}px`);
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+    }
+
+    // 3. Открытие / закрытие анкеты по клику на бирку
     const toggleBtn = document.getElementById('toggleRsvpBtn');
     const drawer = document.getElementById('rsvpDrawer');
 
@@ -751,7 +936,7 @@
         toggleBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Обработка отправки анкеты
+    // 4. Обработка отправки анкеты
     document.getElementById('rsvpForm').addEventListener('submit', function(e) {
         e.preventDefault();
 
