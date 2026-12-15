@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Вячеслав и Софья — Приглашение на свадьбу</title>
 
-    <!-- Кириллические торжественные шрифты Google Fonts -->
+    <!-- Шрифты Google Fonts с поддержкой кириллицы -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --midnight-deep: #24364a;
-            --midnight-mid: #3a526c;
-            --silver-ice: #eef3f8;
-            --silver-mist: #d8e2ec;
-            --silver-metal: #9ab0c4;
-            --silver-dark: #63798e;
-            --pearl-white: #f9fbfd;
-            --text-dark: #253546;
-            --text-muted: #55697d;
+            --silk-blue: #b8cad8;
+            --silk-light: #dce6ee;
+            --mist-panel: #cfd9e2;
+            --paper-warm: #efeeea;
+            --paper-soft: #e6e7e9;
+            --ink-slate: #4f5d6b;
+            --ink-muted: #768492;
+            --pearl-tint: #eef3f7;
+            --seal-blue: #8fa6ba;
         }
 
         * {
@@ -34,25 +34,22 @@
         }
 
         body {
-            background-color: #c5d2df;
-            background-image: 
-                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.45) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(58,82,108,0.2) 0%, transparent 50%);
-            color: var(--text-dark);
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            line-height: 1.55;
+            background-color: #d6dadf;
+            background-image: linear-gradient(135deg, #dfe2e6 0%, #c8cdd3 100%);
+            color: var(--ink-slate);
+            font-family: 'Montserrat', sans-serif;
             display: flex;
             justify-content: center;
-            padding: 20px 10px;
+            padding: 24px 12px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Основной холст приглашения */
-        .invitation-shell {
+        /* Узкий элегантный лендинг-лента */
+        .invite-column {
             width: 100%;
-            max-width: 480px;
-            background: var(--pearl-white);
-            box-shadow: 0 25px 60px rgba(24, 38, 54, 0.28);
-            border: 1px solid rgba(255, 255, 255, 0.9);
+            max-width: 440px;
+            background-color: var(--paper-warm);
+            box-shadow: 0 24px 60px rgba(60, 72, 86, 0.18);
             overflow: hidden;
             position: relative;
         }
@@ -60,842 +57,719 @@
         .font-script {
             font-family: 'Great Vibes', cursive;
             font-weight: 400;
-            line-height: 1.15;
+            line-height: 1.1;
         }
 
-        .font-sans {
+        .font-serif-italic {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .micro-caps {
             font-family: 'Montserrat', sans-serif;
-            text-transform: uppercase;
+            font-size: 9.5px;
+            font-weight: 400;
             letter-spacing: 0.16em;
+            text-transform: uppercase;
+            line-height: 1.75;
+            color: var(--ink-slate);
         }
 
         /* =========================================================
-           1. ПАРАДНЫЙ ПЕРВЫЙ ЭКРАН (ДВОРЦОВЫЙ ПОРТАЛ)
+           1. ПЕРВЫЙ ЭКРАН: АТЛАСНАЯ ДРАПИРОВКА И КРУЖЕВНОЙ ОВАЛ
            ========================================================= */
-        .hero-palace {
-            background: radial-gradient(circle at 50% 30%, #4b6887 0%, #2b4057 65%, #1d2d3f 100%);
-            color: #ffffff;
-            text-align: center;
-            padding: 36px 20px 0;
+        .hero-silk {
             position: relative;
+            height: 450px;
+            background: linear-gradient(180deg, #9eb4c6 0%, #c3d3e0 55%, #b1c4d4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 20px;
             overflow: hidden;
         }
 
-        /* Тонкая дамасская/барочная сетка на фоне */
-        .hero-palace::before {
-            content: '';
+        /* Имитация ниспадающих складок шелка */
+        .silk-folds {
             position: absolute;
             inset: 0;
-            background-image: 
-                radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
-                radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-            background-size: 28px 28px;
-            background-position: 0 0, 14px 14px;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
         }
 
-        .hero-top-label {
-            font-size: 11px;
-            letter-spacing: 0.24em;
-            color: var(--silver-mist);
-            margin-bottom: 4px;
+        /* Кружевной медальон в центре */
+        .lace-oval-box {
             position: relative;
             z-index: 2;
-        }
-
-        .hero-title {
-            font-size: 56px;
-            color: #ffffff;
-            text-shadow: 0 4px 18px rgba(12, 22, 34, 0.45);
-            margin-bottom: 18px;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Архитектурная серебряная арка с вензелем */
-        .arch-portal {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 390px;
-            margin: 0 auto;
-        }
-
-        .arch-portal svg {
-            width: 100%;
-            height: auto;
-            display: block;
-            filter: drop-shadow(0 -4px 16px rgba(15, 25, 38, 0.35));
-        }
-
-        /* =========================================================
-           2. ХРУСТАЛЬНАЯ ЛЮСТРА И ИМЕНА ПАРЫ
-           ========================================================= */
-        .names-hall {
-            background: linear-gradient(180deg, #eef3f8 0%, #ffffff 45%, #edf2f7 100%);
+            width: 286px;
+            height: 365px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            padding: 0 24px 42px;
-            position: relative;
-            border-bottom: 1px solid rgba(154, 176, 196, 0.4);
+            padding: 36px 28px;
         }
 
-        .chandelier-wrap {
-            width: 240px;
-            margin: -2px auto 10px;
+        .lace-svg-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: drop-shadow(0 12px 24px rgba(58, 76, 94, 0.18));
         }
 
-        .couple-names {
-            font-size: 54px;
-            color: var(--midnight-deep);
-            text-shadow: 0 2px 8px rgba(99, 121, 142, 0.15);
-            margin: 6px 0;
+        .hero-names {
+            font-size: 46px;
+            color: var(--ink-slate);
+            margin-bottom: 10px;
         }
 
-        .couple-names .conjunction {
+        .hero-names span {
             display: block;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 20px;
-            font-style: italic;
-            color: var(--silver-dark);
             margin: -4px 0;
         }
 
-        .date-ornament {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 14px;
-            padding: 8px 22px;
-            border-top: 1px solid var(--silver-metal);
-            border-bottom: 1px solid var(--silver-metal);
-            font-size: 16px;
-            font-weight: 600;
+        .hero-date-small {
+            font-size: 9px;
             letter-spacing: 0.2em;
-            color: var(--midnight-mid);
-        }
-
-        /* =========================================================
-           3. БАРХАТНЫЙ БЛОК ПРИВЕТСТВИЯ И ДАТЫ
-           ========================================================= */
-        .welcome-velvet {
-            background: linear-gradient(160deg, #324962 0%, #233548 100%);
-            color: #ffffff;
-            text-align: center;
-            padding: 44px 28px 48px;
-            position: relative;
-        }
-
-        .welcome-velvet::after {
-            content: '';
-            position: absolute;
-            inset: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            pointer-events: none;
-        }
-
-        .welcome-title {
-            font-size: 42px;
-            color: #ffffff;
-            margin-bottom: 14px;
-        }
-
-        .welcome-text {
-            font-size: 18px;
-            color: var(--silver-ice);
-            max-width: 350px;
-            margin: 0 auto 26px;
-            font-weight: 400;
-        }
-
-        .date-banner {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            padding: 14px 32px;
-            backdrop-filter: blur(4px);
-        }
-
-        .date-banner span {
-            display: block;
-            font-size: 10px;
-            letter-spacing: 0.22em;
-            color: var(--silver-mist);
-            margin-bottom: 4px;
-        }
-
-        .date-banner strong {
-            font-family: 'Great Vibes', cursive;
-            font-size: 36px;
-            font-weight: 400;
-            letter-spacing: 0.04em;
-            color: #ffffff;
-        }
-
-        /* Обратный отсчет */
-        .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 26px;
-        }
-
-        .count-cell {
-            min-width: 66px;
-            padding: 10px 6px;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-        }
-
-        .count-cell b {
-            display: block;
-            font-size: 24px;
-            font-weight: 600;
-            line-height: 1.1;
-            color: #ffffff;
-        }
-
-        .count-cell small {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 8px;
             text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--silver-mist);
+            color: var(--ink-muted);
+            margin-top: 8px;
+            line-height: 1.6;
         }
 
         /* =========================================================
-           4. МЕСТО ПРОВЕДЕНИЯ И СЕРЕБРЯНЫЕ РАМКИ С ФОТО
+           2. ПРИВЕТСТВИЕ И ПРОПИСНАЯ ДАТА
            ========================================================= */
-        .venue-section {
-            padding: 46px 24px;
+        .welcome-block {
+            background-color: var(--paper-soft);
+            padding: 46px 32px 36px;
             text-align: center;
-            background: linear-gradient(180deg, #f6f9fc 0%, #e9f0f6 100%);
         }
 
-        .section-heading {
-            font-size: 44px;
-            color: var(--midnight-deep);
-            margin-bottom: 8px;
+        .welcome-heading {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            margin-bottom: 18px;
         }
 
-        .venue-sub {
-            font-size: 13px;
-            color: var(--silver-dark);
-            letter-spacing: 0.18em;
-            margin-bottom: 4px;
+        .welcome-copy {
+            max-width: 310px;
+            margin: 0 auto 14px;
         }
 
-        .venue-name {
-            font-size: 26px;
+        .script-date {
+            font-family: 'Cormorant Garamond', serif;
             font-style: italic;
-            font-weight: 600;
-            color: var(--midnight-deep);
-            margin-bottom: 4px;
+            font-size: 31px;
+            color: var(--ink-slate);
+            margin-top: 24px;
+            letter-spacing: 0.02em;
         }
 
-        .venue-address {
-            font-size: 16px;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        /* Барочная серебряная рама для фото зала */
-        .baroque-photo-frame {
-            position: relative;
-            max-width: 340px;
-            margin: 0 auto 28px;
-            padding: 10px;
-            background: linear-gradient(135deg, #ffffff 0%, #bccad8 45%, #ffffff 55%, #8fa3b7 100%);
-            box-shadow: 
-                0 12px 28px rgba(36, 54, 74, 0.2),
-                inset 0 0 0 2px #6b8096;
-        }
-
-        .baroque-photo-frame img {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-            display: block;
-            border: 2px solid #ffffff;
-        }
-
-        .btn-palace {
-            display: inline-block;
-            background: linear-gradient(180deg, #ffffff 0%, #e4ecf3 100%);
-            color: var(--midnight-deep);
-            text-decoration: none;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10px;
-            font-weight: 500;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            padding: 13px 30px;
-            border: 1px solid var(--silver-metal);
-            border-radius: 30px;
-            box-shadow: 0 6px 18px rgba(36, 54, 74, 0.14);
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .btn-palace:hover {
-            background: var(--midnight-deep);
-            color: #ffffff;
-            border-color: var(--midnight-deep);
-        }
-
-        /* Подвесная наклонная серебряная рамка с фото пары */
-        .hanging-portrait-wrap {
-            margin-top: 34px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .hanging-chains {
-            width: 140px;
-            height: 36px;
-            margin: 0 auto -6px;
-            display: block;
-        }
-
-        .tilted-silver-frame {
-            width: 210px;
-            height: 245px;
-            padding: 11px;
-            background: linear-gradient(145deg, #ffffff 0%, #b5c4d3 40%, #eef4f9 60%, #8398ad 100%);
-            box-shadow: 0 16px 32px rgba(29, 45, 63, 0.24);
-            transform: rotate(-3.5deg);
-            border: 1px solid #758a9f;
+        /* =========================================================
+           3. ЛОКАЦИЯ И ТАЙМИНГ (ГРАДИЕНТ ОТ ТЕПЛОГО К ГОЛУБОМУ)
+           ========================================================= */
+        .location-timing-block {
+            background: linear-gradient(180deg, var(--paper-soft) 0%, #d4e0ea 42%, #c5d5e3 100%);
+            padding: 20px 30px 54px;
+            text-align: center;
             position: relative;
         }
 
-        .tilted-silver-frame img {
+        .section-script-title {
+            font-size: 44px;
+            color: var(--ink-slate);
+            margin-bottom: 10px;
+        }
+
+        .venue-caption {
+            margin-bottom: 20px;
+        }
+
+        /* Миниатюрное фото (руки пары / атмосфера) */
+        .mini-photo-card {
+            width: 86px;
+            height: 86px;
+            margin: 0 auto 20px;
+            background: #ffffff;
+            padding: 4px;
+            box-shadow: 0 6px 16px rgba(79, 93, 107, 0.14);
+        }
+
+        .mini-photo-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            border: 2px solid #ffffff;
+            filter: saturate(85%) contrast(102%);
         }
 
-        /* =========================================================
-           5. ТАЙМИНГ В ЗЕРКАЛЬНОМ МЕДАЛЬОНЕ
-           ========================================================= */
-        .timing-section {
-            padding: 46px 20px;
-            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #e4ecf4 100%);
-            text-align: center;
-            border-top: 1px solid rgba(154, 176, 196, 0.45);
-            border-bottom: 1px solid rgba(154, 176, 196, 0.45);
+        /* Овальная контурная кнопка */
+        .pill-outline-btn {
+            display: inline-block;
+            padding: 7px 26px;
+            border: 1px solid var(--ink-muted);
+            border-radius: 30px;
+            text-decoration: none;
+            color: var(--ink-slate);
+            font-size: 8.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+            background: rgba(255, 255, 255, 0.25);
         }
 
-        .mirror-medallion {
-            max-width: 370px;
-            margin: 0 auto;
-            padding: 38px 24px 42px;
-            background: radial-gradient(circle, #ffffff 45%, #edf3f8 100%);
-            border-radius: 50% / 14%;
-            border: 6px double var(--silver-metal);
-            box-shadow: 
-                0 0 0 4px #ffffff,
-                0 0 0 6px var(--silver-dark),
-                0 18px 40px rgba(36, 54, 74, 0.16);
+        .pill-outline-btn:hover {
+            background: var(--ink-slate);
+            color: #ffffff;
+            border-color: var(--ink-slate);
+        }
+
+        /* Тайминг со смещенным ритмом */
+        .timing-wrap {
+            margin-top: 46px;
             position: relative;
         }
 
-        .timing-list {
-            margin-top: 18px;
+        .timing-items {
+            max-width: 260px;
+            margin: 22px auto 0;
             display: flex;
             flex-direction: column;
-            gap: 18px;
-        }
-
-        .timing-row {
+            gap: 26px;
             position: relative;
-            padding-bottom: 14px;
-            border-bottom: 1px solid rgba(154, 176, 196, 0.35);
         }
 
-        .timing-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
+        /* Маленькие жемчужины рядом с временем */
+        .pearl-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #cdd7e0 65%, #95a4b3 100%);
+            box-shadow: 0 2px 4px rgba(60, 72, 86, 0.2);
+            vertical-align: middle;
+            margin-right: 10px;
         }
 
-        .timing-hour {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--midnight-deep);
-            letter-spacing: 0.06em;
-            line-height: 1.1;
+        .timing-entry {
+            text-align: left;
+            padding-left: 24px;
         }
 
-        .timing-event {
-            font-size: 18px;
-            color: var(--text-muted);
-            margin-top: 2px;
+        .timing-entry:nth-child(even) {
+            padding-left: 48px;
+        }
+
+        .timing-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 32px;
+            color: var(--ink-slate);
+            line-height: 1;
+        }
+
+        .timing-desc {
+            font-size: 8.5px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            margin-top: 4px;
+            padding-left: 34px;
         }
 
         /* =========================================================
-           6. ДРЕСС-КОД С ШЕЛКОВЫМИ ДРАПИРОВКАМИ
+           4. БИРКА АНКЕТЫ С ШЕЛКОВОЙ ЛЕНТОЙ И ФОРМОЙ RSVP
            ========================================================= */
-        .dresscode-section {
-            padding: 46px 24px;
+        .rsvp-tag-block {
+            background-color: #d3dce4;
+            padding: 46px 28px 44px;
             text-align: center;
-            background-color: var(--pearl-white);
+            border-top: 1px solid rgba(255, 255, 255, 0.45);
         }
 
-        .dresscode-text {
-            font-size: 18px;
-            color: var(--text-dark);
-            max-width: 360px;
-            margin: 0 auto 26px;
+        .rsvp-intro {
+            max-width: 280px;
+            margin: 8px auto 26px;
         }
 
-        /* Круглые образцы шелковой ткани с эффектом складок */
-        .silk-swatches {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
+        /* Картонная бирка с голубой лентой как на референсе */
+        .tag-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.25s ease;
+            margin-bottom: 10px;
+        }
+
+        .tag-trigger:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Выдвижная/встроенная аккуратная форма анкеты */
+        .rsvp-drawer {
+            max-width: 330px;
+            margin: 18px auto 0;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(6px);
+            padding: 22px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            text-align: left;
+            display: none;
+        }
+
+        .rsvp-drawer.open {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-row {
             margin-bottom: 14px;
         }
 
-        .silk-circle {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            border: 3px solid #ffffff;
-            box-shadow: 
-                0 6px 16px rgba(36, 54, 74, 0.18),
-                inset 0 0 12px rgba(255, 255, 255, 0.45);
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Имитация шелковых бликов и складок */
-        .silk-circle::after {
-            content: '';
-            position: absolute;
-            inset: -10px;
-            background: repeating-linear-gradient(
-                125deg,
-                rgba(255,255,255,0.28) 0px,
-                rgba(255,255,255,0.02) 7px,
-                rgba(0,0,0,0.08) 14px
-            );
-        }
-
-        .silk-midnight { background-color: #24364a; }
-        .silk-steel    { background-color: #7d96ae; }
-        .silk-ice      { background-color: #cdd9e5; }
-        .silk-blush    { background-color: #ebd9dc; }
-        .silk-champagne{ background-color: #e6dfd5; }
-
-        .silk-caption {
-            font-size: 14px;
-            font-style: italic;
-            color: var(--text-muted);
-        }
-
-        /* =========================================================
-           7. АНКЕТА ГОСТЯ (RSVP)
-           ========================================================= */
-        .rsvp-section {
-            padding: 44px 26px 50px;
-            background: linear-gradient(180deg, #eef3f8 0%, #dce6f0 100%);
-            border-top: 1px solid rgba(154, 176, 196, 0.45);
-            text-align: center;
-        }
-
-        .rsvp-form {
-            margin-top: 22px;
-            text-align: left;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 24px 20px;
-            border: 1px solid var(--silver-metal);
-            box-shadow: 0 10px 28px rgba(36, 54, 74, 0.08);
-        }
-
-        .field {
-            margin-bottom: 16px;
-        }
-
-        .field label {
+        .form-row label {
             display: block;
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--midnight-deep);
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
             margin-bottom: 6px;
         }
 
-        .field input[type="text"] {
+        .form-input {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--silver-metal);
+            padding: 9px 11px;
+            border: 1px solid #b5c3cf;
             background: #ffffff;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 17px;
-            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: var(--ink-slate);
             outline: none;
         }
 
-        .field input[type="text"]:focus {
-            border-color: var(--midnight-deep);
+        .form-input:focus {
+            border-color: var(--ink-slate);
         }
 
-        .radio-list {
+        .radio-stack {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
 
-        .radio-item {
+        .radio-label {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 9px 12px;
-            background: #ffffff;
-            border: 1px solid rgba(154, 176, 196, 0.5);
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .radio-item input {
-            accent-color: var(--midnight-deep);
-        }
-
-        .btn-submit {
-            width: 100%;
-            background: linear-gradient(180deg, #3a526c 0%, #24364a 100%);
-            color: #ffffff;
-            border: 1px solid #1c2b3c;
-            padding: 14px 20px;
-            font-family: 'Montserrat', sans-serif;
+            gap: 8px;
             font-size: 11px;
-            letter-spacing: 0.18em;
+            color: var(--ink-slate);
+            cursor: pointer;
+        }
+
+        .radio-label input {
+            accent-color: var(--ink-slate);
+        }
+
+        .submit-tag-btn {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px;
+            background: var(--ink-slate);
+            color: #ffffff;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.2em;
             text-transform: uppercase;
             cursor: pointer;
-            transition: opacity 0.25s;
         }
 
-        .btn-submit:hover {
-            opacity: 0.92;
-        }
-
-        .rsvp-done {
+        .rsvp-thanks {
             display: none;
-            margin-top: 18px;
-            padding: 20px;
-            background: #ffffff;
-            border: 1px solid var(--silver-metal);
-            color: var(--midnight-deep);
-            font-size: 19px;
+            margin-top: 16px;
+            font-size: 11px;
+            color: var(--ink-slate);
+            background: rgba(255, 255, 255, 0.75);
+            padding: 14px;
         }
 
         /* =========================================================
-           8. ТОРЖЕСТВЕННЫЙ ФУТЕР
+           5. ДРЕСС-КОД И ДЕТАЛИ
            ========================================================= */
-        footer {
-            background: var(--midnight-deep);
-            color: var(--silver-mist);
+        .dress-details-block {
+            background: linear-gradient(180deg, #e5e8ec 0%, #cdd9e3 100%);
+            padding: 42px 30px 46px;
             text-align: center;
-            padding: 28px 20px;
-            font-size: 16px;
-            letter-spacing: 0.06em;
+            position: relative;
         }
 
-        footer .script-sign {
-            font-family: 'Great Vibes', cursive;
-            font-size: 32px;
-            color: #ffffff;
+        /* Узкое вертикальное фото-вдохновение образов */
+        .outfit-preview {
+            width: 66px;
+            height: 92px;
+            margin: 0 auto 18px;
+            background: #ffffff;
+            padding: 3px;
+            box-shadow: 0 6px 14px rgba(60, 72, 86, 0.12);
+        }
+
+        .outfit-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             display: block;
-            margin-top: 4px;
+        }
+
+        .palette-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 22px 0 38px;
+        }
+
+        .p-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            box-shadow: 0 3px 8px rgba(60, 72, 86, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .details-title {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            margin-bottom: 14px;
+        }
+
+        .details-copy {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .scattered-pearls {
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+            gap: 38px;
+        }
+
+        /* =========================================================
+           6. ФИНАЛЬНЫЙ КОНВЕРТ С СУРГУЧНОЙ ПЕЧАТЬЮ В & С
+           ========================================================= */
+        .envelope-footer {
+            background-color: #f4f3ef;
+            padding-top: 38px;
+            text-align: center;
+            position: relative;
+        }
+
+        .with-love {
+            font-size: 9.5px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-slate);
+            margin-bottom: 10px;
+        }
+
+        .footer-sign-names {
+            font-size: 36px;
+            color: var(--ink-slate);
+            margin-bottom: 18px;
+            line-height: 1;
+        }
+
+        .footer-sign-names .second-name {
+            display: inline-block;
+            transform: translate(18px, 8px);
+        }
+
+        /* Векторный конверт с голубой сургучной печатью */
+        .envelope-art {
+            width: 100%;
+            display: block;
+            margin-top: 6px;
         }
     </style>
 </head>
 <body>
 
-<main class="invitation-shell">
+<main class="invite-column">
 
-    <!-- 1. ДВОРЦОВЫЙ ПОРТАЛ -->
-    <header class="hero-palace">
-        <div class="hero-top-label font-sans">Приглашение</div>
-        <h1 class="hero-title font-script">на свадьбу</h1>
+    <!-- 1. АТЛАСНЫЙ ЗАНАВЕС И КРУЖЕВНОЙ МЕДАЛЬОН -->
+    <header class="hero-silk">
+        <!-- SVG-имитация мягких атласных складок -->
+        <svg class="silk-folds" viewBox="0 0 440 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="fold1" x1="0" y1="0" x2="1" y2="0.4">
+                    <stop offset="0%" stop-color="#8ea6ba"/>
+                    <stop offset="35%" stop-color="#dbe6ef"/>
+                    <stop offset="65%" stop-color="#9cb3c6"/>
+                    <stop offset="100%" stop-color="#cfdce7"/>
+                </linearGradient>
+                <linearGradient id="foldShadow" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#5d768c" stop-opacity="0.35"/>
+                    <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#698298" stop-opacity="0.3"/>
+                </linearGradient>
+            </defs>
+            <rect width="440" height="450" fill="url(#fold1)"/>
+            <path d="M-20 0 Q140 160 460 110 L460 220 Q160 250 -20 90 Z" fill="url(#foldShadow)"/>
+            <path d="M-20 140 Q190 290 460 240 L460 360 Q180 390 -20 230 Z" fill="url(#foldShadow)"/>
+            <path d="M60 0 Q170 220 110 450 L185 450 Q235 220 130 0 Z" fill="#ffffff" opacity="0.22"/>
+            <path d="M270 0 Q340 210 290 450 L360 450 Q400 210 330 0 Z" fill="#688096" opacity="0.16"/>
+        </svg>
 
-        <div class="arch-portal" aria-hidden="true">
-            <!-- Векторная серебряная дворцовая арка с короной и вензелем В & С -->
-            <svg viewBox="0 0 400 245" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="silverArch" x1="0" y1="0" x2="400" y2="245" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="30%" stop-color="#b9c9d8"/>
-                        <stop offset="55%" stop-color="#ffffff"/>
-                        <stop offset="85%" stop-color="#8da2b7"/>
-                        <stop offset="100%" stop-color="#e3ecf4"/>
-                    </linearGradient>
-                    <linearGradient id="portalInner" x1="200" y1="50" x2="200" y2="245" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#537294" stop-opacity="0.45"/>
-                        <stop offset="100%" stop-color="#eef3f8" stop-opacity="0.98"/>
-                    </linearGradient>
-                </defs>
-
-                <!-- Внутреннее сияние арки -->
-                <path d="M55 245 V145 C55 72, 120 38, 200 38 C280 38, 345 72, 345 145 V245 Z" fill="url(#portalInner)"/>
-
-                <!-- Ажурный барочный контур портала -->
-                <path d="M42 245 V142 C42 64, 112 26, 200 26 C288 26, 358 64, 358 142 V245" stroke="url(#silverArch)" stroke-width="5"/>
-                <path d="M56 245 V146 C56 76, 120 40, 200 40 C280 40, 344 76, 344 146 V245" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"/>
-
-                <!-- Корона-картуш на вершине арки -->
-                <path d="M168 30 C176 12, 192 8, 200 4 C208 8, 224 12, 232 30 C216 24, 184 24, 168 30 Z" fill="url(#silverArch)"/>
-                <circle cx="200" cy="4" r="3" fill="#ffffff"/>
-
-                <!-- Боковые пилястры и завитки -->
-                <rect x="34" y="138" width="16" height="107" fill="url(#silverArch)" opacity="0.85"/>
-                <rect x="350" y="138" width="16" height="107" fill="url(#silverArch)" opacity="0.85"/>
-                <circle cx="42" cy="136" r="9" fill="url(#silverArch)"/>
-                <circle cx="358" cy="136" r="9" fill="url(#silverArch)"/>
-
-                <!-- Центральный медальон с вензелем В & С -->
-                <circle cx="200" cy="148" r="46" fill="#2b4057" stroke="url(#silverArch)" stroke-width="4"/>
-                <circle cx="200" cy="148" r="39" stroke="#ffffff" stroke-width="1" stroke-dasharray="2 3" opacity="0.8"/>
-                <text x="200" y="159" text-anchor="middle" fill="#ffffff" font-family="'Great Vibes', cursive" font-size="34">В &amp; С</text>
+        <div class="lace-oval-box">
+            <!-- Кружевная овальная рамка -->
+            <svg class="lace-svg-bg" viewBox="0 0 290 370" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Ажурный фестончатый край -->
+                <ellipse cx="145" cy="185" rx="134" ry="174" fill="#f7f7f5" stroke="#ffffff" stroke-width="6" stroke-dasharray="6 4"/>
+                <ellipse cx="145" cy="185" rx="126" ry="166" fill="#f4f3ef" stroke="#c3ced8" stroke-width="1.5"/>
+                <ellipse cx="145" cy="185" rx="116" ry="155" fill="none" stroke="#a6b6c4" stroke-width="1" stroke-dasharray="2 3"/>
+                <!-- Декоративные кружевные розетки по краям -->
+                <circle cx="145" cy="15" r="10" fill="#ffffff" stroke="#c3ced8" stroke-width="1"/>
+                <circle cx="145" cy="355" r="10" fill="#ffffff" stroke="#c3ced8" stroke-width="1"/>
+                <circle cx="16" cy="185" r="10" fill="#ffffff" stroke="#c3ced8" stroke-width="1"/>
+                <circle cx="274" cy="185" r="10" fill="#ffffff" stroke="#c3ced8" stroke-width="1"/>
             </svg>
+
+            <h1 class="hero-names font-script">
+                <span>Вячеслав</span>
+                <span>Софья</span>
+            </h1>
+
+            <div class="hero-date-small">
+                21 января<br>2027
+            </div>
         </div>
     </header>
 
-    <!-- 2. ХРУСТАЛЬНАЯ ЛЮСТРА И ИМЕНА -->
-    <section class="names-hall">
-        <div class="chandelier-wrap" aria-hidden="true">
-            <!-- Векторная хрустальная люстра -->
-            <svg viewBox="0 0 260 125" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="130" y1="0" x2="130" y2="24" stroke="#8fa3b7" stroke-width="2"/>
-                <!-- Верхний ярус -->
-                <path d="M90 36 Q130 20 170 36" stroke="#8fa3b7" stroke-width="1.5"/>
-                <!-- Средний ярус свечей -->
-                <path d="M52 64 Q130 42 208 64" stroke="#788ea3" stroke-width="2"/>
-                <path d="M52 64 C75 84, 105 86, 130 72 C155 86, 185 84, 208 64" stroke="#a6b9cb" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <!-- Свечи -->
-                <rect x="50" y="50" width="4" height="14" fill="#ffffff" stroke="#8fa3b7" stroke-width="0.8"/>
-                <circle cx="52" cy="47" r="2" fill="#d9c39e"/>
-                <rect x="92" y="44" width="4" height="14" fill="#ffffff" stroke="#8fa3b7" stroke-width="0.8"/>
-                <circle cx="94" cy="41" r="2" fill="#d9c39e"/>
-                <rect x="164" y="44" width="4" height="14" fill="#ffffff" stroke="#8fa3b7" stroke-width="0.8"/>
-                <circle cx="166" cy="41" r="2" fill="#d9c39e"/>
-                <rect x="206" y="50" width="4" height="14" fill="#ffffff" stroke="#8fa3b7" stroke-width="0.8"/>
-                <circle cx="208" cy="47" r="2" fill="#d9c39e"/>
-                <!-- Хрустальные подвески -->
-                <path d="M74 72 L130 112 L186 72" stroke="#9ab0c4" stroke-width="1.2"/>
-                <path d="M96 76 L130 104 L164 76" stroke="#b9c9d8" stroke-width="1"/>
-                <polygon points="130,112 126,120 130,125 134,120" fill="#cad6e2" stroke="#788ea3" stroke-width="0.8"/>
-                <polygon points="74,72 71,79 74,83 77,79" fill="#cad6e2"/>
-                <polygon points="186,72 183,79 186,83 189,79" fill="#cad6e2"/>
-            </svg>
+    <!-- 2. ПРИВЕТСТВИЕ И ДАТА -->
+    <section class="welcome-block">
+        <h2 class="welcome-heading">Дорогие и близкие!</h2>
+
+        <p class="micro-caps welcome-copy">
+            В нашей жизни наступает особенный момент, и нет ничего важнее, чем провести этот день с теми, кто делает нашу жизнь светлее.
+        </p>
+        <p class="micro-caps welcome-copy">
+            Приглашаем вас на нашу свадьбу. Мы хотим просто быть рядом с вами и радоваться этому дню!
+        </p>
+
+        <div class="script-date">21 января 2027 года</div>
+    </section>
+
+    <!-- 3. ЛОКАЦИЯ И ТАЙМИНГ -->
+    <section class="location-timing-block">
+        <h2 class="section-script-title font-script">Локация</h2>
+
+        <div class="micro-caps venue-caption">
+            Ресторан<br>
+            «Ла Делиция»
         </div>
 
-        <h2 class="couple-names font-script">
+        <!-- Маленькая атмосферная карточка-фото -->
+        <div class="mini-photo-card">
+            <!-- ЗАМЕНИТЕ НА ВАШЕ ФОТО: src="hands.jpg" -->
+            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=300&q=80" alt="Вячеслав и Софья">
+        </div>
+
+        <a href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="pill-outline-btn">
+            Перейти на карту
+        </a>
+
+        <!-- Тайминг -->
+        <div class="timing-wrap">
+            <h2 class="section-script-title font-script">Тайминг</h2>
+
+            <div class="timing-items">
+                <div class="timing-entry">
+                    <div class="timing-time"><span class="pearl-dot"></span>17:00</div>
+                    <div class="timing-desc">Сбор гостей</div>
+                </div>
+
+                <div class="timing-entry">
+                    <div class="timing-time"><span class="pearl-dot"></span>18:00</div>
+                    <div class="timing-desc">Церемония</div>
+                </div>
+
+                <div class="timing-entry">
+                    <div class="timing-time"><span class="pearl-dot"></span>19:00</div>
+                    <div class="timing-desc">Банкет</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. АНКЕТА ГОСТЯ (С БИРКОЙ НА АТЛАСНОЙ ЛЕНТЕ) -->
+    <section class="rsvp-tag-block" id="rsvp">
+        <h2 class="section-script-title font-script">Анкета</h2>
+
+        <p class="micro-caps rsvp-intro">
+            Для того, чтобы мы могли подготовиться к мероприятию, заполните, пожалуйста, данную анкету
+        </p>
+
+        <!-- Кликабельная бирка «АНКЕТА» с ленточкой -->
+        <button type="button" class="tag-trigger" id="toggleRsvpBtn" aria-expanded="false" title="Нажмите, чтобы открыть анкету">
+            <svg width="210" height="82" viewBox="0 0 210 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Тело бирки под легким углом -->
+                <g transform="rotate(-14 85 45)">
+                    <path d="M18 24 L118 24 L134 42 L118 60 L18 60 Z" fill="#faf9f6" stroke="#b5c2ce" stroke-width="1"/>
+                    <circle cx="121" cy="42" r="4" fill="#d3dce4" stroke="#9eb0c0" stroke-width="1"/>
+                    <text x="68" y="45" text-anchor="middle" fill="#4f5d6b" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="2">АНКЕТА</text>
+                </g>
+                <!-- Голубая атласная лента -->
+                <path d="M122 33 C145 30, 165 24, 192 14 L186 24 C162 34, 142 38, 122 35 Z" fill="#9fb6c9"/>
+                <path d="M122 35 C144 40, 166 48, 184 62 L175 65 C158 52, 140 43, 121 37 Z" fill="#89a3b8"/>
+                <circle cx="123" cy="35" r="3.5" fill="#b8cad8"/>
+            </svg>
+        </button>
+        <div class="micro-caps" style="font-size: 8px; color: var(--ink-muted);">нажмите на бирку</div>
+
+        <!-- Раскрывающаяся форма анкеты -->
+        <div class="rsvp-drawer" id="rsvpDrawer">
+            <form id="rsvpForm">
+                <div class="form-row">
+                    <label for="guestName">Ваши имя и фамилия</label>
+                    <input type="text" id="guestName" class="form-input" placeholder="Иван и Мария" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Присутствие на свадьбе</label>
+                    <div class="radio-stack">
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Обязательно буду" checked>
+                            <span>Обязательно буду</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Буду со второй половинкой">
+                            <span>Буду со второй половинкой</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="К сожалению, не смогу">
+                            <span>К сожалению, не смогу</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="guestDrinks">Предпочтения по напиткам</label>
+                    <input type="text" id="guestDrinks" class="form-input" placeholder="Игристое, белое сухое, без алкоголя">
+                </div>
+
+                <button type="submit" class="submit-tag-btn">Отправить анкету</button>
+            </form>
+        </div>
+
+        <div class="rsvp-thanks" id="rsvpThanks">
+            Спасибо! Ваш ответ сохранен. Будем очень рады видеть вас!
+        </div>
+    </section>
+
+    <!-- 5. ДРЕСС-КОД И ДЕТАЛИ -->
+    <section class="dress-details-block">
+        <!-- Миниатюра-референс нарядов -->
+        <div class="outfit-preview">
+            <!-- ЗАМЕНИТЕ НА ФОТО-ВДОХНОВЕНИЕ ОБРАЗОВ: src="dresscode.jpg" -->
+            <img src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=240&q=80" alt="Образы дресс-кода">
+        </div>
+
+        <h2 class="section-script-title font-script">Дресс код</h2>
+
+        <p class="micro-caps" style="max-width: 290px; margin: 0 auto;">
+            Будем благодарны, если вы поддержите цветовую палитру нашей свадьбы
+        </p>
+
+        <!-- 3 нежных кружка палитры как на референсе -->
+        <div class="palette-dots" aria-label="Цветовая палитра свадьбы">
+            <div class="p-dot" style="background-color: #f3ece4;" title="Молочный"></div>
+            <div class="p-dot" style="background-color: #e6d8d5;" title="Пудровый"></div>
+            <div class="p-dot" style="background-color: #798c9e;" title="Пыльно-голубой"></div>
+        </div>
+
+        <h3 class="details-title">Детали</h3>
+        <p class="micro-caps details-copy">
+            Самый важный подарок — ваше присутствие. А если вы захотите нас порадовать, конверт станет самым удобным вариантом.
+        </p>
+
+        <div class="scattered-pearls" aria-hidden="true">
+            <span class="pearl-dot"></span>
+            <span class="pearl-dot" style="transform: translateY(10px);"></span>
+        </div>
+    </section>
+
+    <!-- 6. КОНВЕРТ С СУРГУЧНОЙ ПЕЧАТЬЮ В & С -->
+    <footer class="envelope-footer">
+        <div class="with-love">С любовью,</div>
+        <div class="footer-sign-names font-script">
             Вячеслав
-            <span class="conjunction">и</span>
-            Софья
-        </h2>
-
-        <div class="date-ornament">12 • 12 • 2026</div>
-    </section>
-
-    <!-- 3. БАРХАТНЫЙ БЛОК ПРИВЕТСТВИЯ -->
-    <section class="welcome-velvet">
-        <h2 class="welcome-title font-script">Дорогие гости!</h2>
-        <p class="welcome-text">
-            С особым трепетом и радостью приглашаем вас стать частью нашей красивой сказки! 
-            В этот торжественный день мы соединим наши сердца и будем счастливы разделить с вами 
-            самые тёплые и незабываемые мгновения.
-        </p>
-
-        <div class="date-banner">
-            <span class="font-sans">Мы будем ждать вас</span>
-            <strong>12.12.2026</strong>
+            <span class="second-name">Софья</span>
         </div>
 
-        <div class="countdown" id="countdown">
-            <div class="count-cell"><b id="days">00</b><small>дней</small></div>
-            <div class="count-cell"><b id="hours">00</b><small>часов</small></div>
-            <div class="count-cell"><b id="minutes">00</b><small>минут</small></div>
-            <div class="count-cell"><b id="seconds">00</b><small>секунд</small></div>
-        </div>
-    </section>
+        <!-- Векторный конверт с голубой сургучной печатью -->
+        <svg class="envelope-art" viewBox="0 0 440 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Линии клапанов конверта -->
+            <path d="M0 10 L220 96 L440 10" stroke="#c8c5be" stroke-width="1.3" fill="#efeee9"/>
+            <path d="M0 165 L175 78" stroke="#d5d2cb" stroke-width="1.2"/>
+            <path d="M440 165 L265 78" stroke="#d5d2cb" stroke-width="1.2"/>
 
-    <!-- 4. МЕСТО ПРОВЕДЕНИЯ И СЕРЕБРЯНЫЕ РАМКИ -->
-    <section class="venue-section">
-        <h2 class="section-heading font-script">Место проведения</h2>
-        <div class="venue-sub font-sans">Банкетный зал</div>
-        <div class="venue-name">«Grand Palace»</div>
-        <p class="venue-address">г. Москва, Дворцовая аллея, 18</p>
-
-        <!-- Серебряная рама с фото банкетного зала -->
-        <div class="baroque-photo-frame">
-            <!-- ЗАМЕНИТЕ НА ФОТО ВАШЕГО РЕСТОРАНА: src="hall.jpg" -->
-            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80" alt="Торжественный зал">
-        </div>
-
-        <div>
-            <a href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="btn-palace">
-                Открыть карту
-            </a>
-        </div>
-
-        <!-- Подвесная наклонная серебряная рамка с фото Вячеслава и Софьи -->
-        <div class="hanging-portrait-wrap">
-            <svg class="hanging-chains" viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <line x1="70" y1="2" x2="18" y2="34" stroke="#8fa3b7" stroke-width="1.5" stroke-dasharray="3 2"/>
-                <line x1="70" y1="2" x2="122" y2="34" stroke="#8fa3b7" stroke-width="1.5" stroke-dasharray="3 2"/>
-                <circle cx="70" cy="4" r="3.5" fill="#ffffff" stroke="#63798e" stroke-width="1.5"/>
-            </svg>
-            <div class="tilted-silver-frame">
-                <!-- ЗАМЕНИТЕ НА ВАШЕ СОВМЕСТНОЕ ФОТО: src="couple.jpg" -->
-                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Вячеслав и Софья">
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. ТАЙМИНГ В ЗЕРКАЛЬНОМ МЕДАЛЬОНЕ -->
-    <section class="timing-section">
-        <div class="mirror-medallion">
-            <h2 class="section-heading font-script">Тайминг</h2>
-
-            <div class="timing-list">
-                <div class="timing-row">
-                    <div class="timing-hour">15:00</div>
-                    <div class="timing-event">Сбор гостей и приветственный фуршет</div>
-                </div>
-                <div class="timing-row">
-                    <div class="timing-hour">16:00</div>
-                    <div class="timing-event">Торжественная церемония</div>
-                </div>
-                <div class="timing-row">
-                    <div class="timing-hour">17:00</div>
-                    <div class="timing-event">Праздничный банкет</div>
-                </div>
-                <div class="timing-row">
-                    <div class="timing-hour">22:00</div>
-                    <div class="timing-event">Свадебный торт и завершение вечера</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. ДРЕСС-КОД -->
-    <section class="dresscode-section">
-        <h2 class="section-heading font-script">Дресс-код</h2>
-        <p class="dresscode-text">
-            Мы с особым трепетом готовились к нашему празднику, продумывая каждую деталь. 
-            Нам будет очень приятно, если вы поддержите стиль и цветовую гамму нашего торжества своими образами:
-        </p>
-
-        <div class="silk-swatches" role="list" aria-label="Палитра дресс-кода">
-            <div class="silk-circle silk-midnight" title="Полночный синий"></div>
-            <div class="silk-circle silk-steel" title="Стальной голубой"></div>
-            <div class="silk-circle silk-ice" title="Серебристо-голубой"></div>
-            <div class="silk-circle silk-blush" title="Пудровый"></div>
-            <div class="silk-circle silk-champagne" title="Жемчужный шампань"></div>
-        </div>
-        <div class="silk-caption">глубокий синий • стальной голубой • серебристый лёд • пудровый • жемчужный</div>
-    </section>
-
-    <!-- 7. АНКЕТА ГОСТЯ (RSVP) -->
-    <section class="rsvp-section" id="rsvp">
-        <h2 class="section-heading font-script">Анкета гостя</h2>
-        <p class="dresscode-text" style="margin-bottom: 10px;">
-            Пожалуйста, подтвердите ваше присутствие до <strong>1 декабря 2026 года</strong>
-        </p>
-
-        <form class="rsvp-form" id="rsvpForm">
-            <div class="field">
-                <label for="guestName">Ваши имя и фамилия</label>
-                <input type="text" id="guestName" placeholder="Введите имя и фамилию" required>
-            </div>
-
-            <div class="field">
-                <label>Планируете ли вы быть на торжестве?</label>
-                <div class="radio-list">
-                    <label class="radio-item">
-                        <input type="radio" name="status" value="С радостью буду!" checked>
-                        <span>С радостью буду!</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" name="status" value="Буду со второй половинкой">
-                        <span>Буду со второй половинкой</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" name="status" value="К сожалению, не смогу прийти">
-                        <span>К сожалению, не смогу прийти</span>
-                    </label>
-                </div>
-            </div>
-
-            <div class="field">
-                <label for="guestWish">Предпочтения по напиткам или пожелания</label>
-                <input type="text" id="guestWish" placeholder="Игристое, белое / красное вино, безалкогольные...">
-            </div>
-
-            <button type="submit" class="btn-submit">Подтвердить присутствие</button>
-        </form>
-
-        <div class="rsvp-done" id="rsvpDone">
-            Благодарим за ответ! Будем с нетерпением ждать встречи с вами!
-        </div>
-    </section>
-
-    <!-- 8. ФУТЕР -->
-    <footer>
-        С любовью и нежностью,
-        <span class="script-sign">Вячеслав и Софья</span>
+            <!-- Сургучная печать -->
+            <g transform="translate(220, 96)">
+                <!-- Неровный органический край сургуча -->
+                <path d="M-34 -8 C-38 -24, -22 -38, -4 -36 C12 -40, 32 -30, 35 -12 C40 4, 30 28, 12 34 C-6 40, -28 32, -34 14 C-38 4, -32 -2, -34 -8 Z" 
+                      fill="#95adc2" stroke="#7c96ad" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="26" fill="none" stroke="#bfd0df" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="23" fill="none" stroke="#758fa6" stroke-width="0.8"/>
+                <text x="0" y="7" text-anchor="middle" fill="#eef4f9" font-family="'Great Vibes', cursive" font-size="22">В&amp;С</text>
+            </g>
+        </svg>
     </footer>
 
 </main>
 
 <script>
-    // ТАЙМЕР ОБРАТНОГО ОТСЧЕТА (замените дату на свою в формате ГГГГ-ММ-ДДTЧЧ:ММ:СС)
-    const weddingTimestamp = new Date('2026-12-12T15:00:00').getTime();
+    // Открытие / закрытие анкеты по клику на бирку
+    const toggleBtn = document.getElementById('toggleRsvpBtn');
+    const drawer = document.getElementById('rsvpDrawer');
 
-    function renderTimer() {
-        const now = Date.now();
-        const diff = weddingTimestamp - now;
+    toggleBtn.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('open');
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
 
-        if (diff <= 0) {
-            document.getElementById('countdown').innerHTML =
-                '<div class="count-cell" style="width:100%; padding:14px;"><b>Этот волшебный день настал!</b></div>';
-            return;
-        }
-
-        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const m = Math.floor((diff / 1000 / 60) % 60);
-        const s = Math.floor((diff / 1000) % 60);
-
-        document.getElementById('days').textContent = String(d).padStart(2, '0');
-        document.getElementById('hours').textContent = String(h).padStart(2, '0');
-        document.getElementById('minutes').textContent = String(m).padStart(2, '0');
-        document.getElementById('seconds').textContent = String(s).padStart(2, '0');
-    }
-
-    setInterval(renderTimer, 1000);
-    renderTimer();
-
-    // ОБРАБОТКА АНКЕТЫ ГОСТЯ
+    // Обработка отправки анкеты
     document.getElementById('rsvpForm').addEventListener('submit', function(e) {
         e.preventDefault();
 
         const name = document.getElementById('guestName').value;
-        const status = document.querySelector('input[name="status"]:checked').value;
-        const wish = document.getElementById('guestWish').value;
+        const attendance = document.querySelector('input[name="attendance"]:checked').value;
+        const drinks = document.getElementById('guestDrinks').value;
 
-        // Чтобы ответы гостей сразу открывались в Telegram для отправки вам,
-        // раскомментируйте 3 строки ниже и впишите свой ник без @:
+        // Для мгновенной отправки ответа вам в Telegram раскомментируйте 3 строки ниже
+        // и подставьте ваш логин без @:
         /*
-        const tgUser = "ВАШ_НИК_В_TELEGRAM";
-        const msg = encodeURIComponent(`Ответ на приглашение (Вячеслав и Софья):\nГость: ${name}\nСтатус: ${status}\nПожелания: ${wish || 'нет'}`);
-        window.open(`https://t.me/${tgUser}?text=${msg}`, '_blank');
+        const tgLogin = "ВАШ_НИК_В_TELEGRAM";
+        const text = encodeURIComponent(`Анкета гостя (Вячеслав и Софья):\nИмя: ${name}\nОтвет: ${attendance}\nНапитки: ${drinks || 'не указано'}`);
+        window.open(`https://t.me/${tgLogin}?text=${text}`, '_blank');
         */
 
-        this.style.display = 'none';
-        document.getElementById('rsvpDone').style.display = 'block';
+        drawer.style.display = 'none';
+        toggleBtn.style.display = 'none';
+        document.getElementById('rsvpThanks').style.display = 'block';
     });
 </script>
 
